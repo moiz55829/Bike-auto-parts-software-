@@ -1,0 +1,93 @@
+# ShopSaathi V3 — Final Autos Professional Upgrade
+
+## Improvements
+- Added purchase invoices that increase stock and create supplier payable balances.
+- Added sales return credit notes that restore stock and reduce customer balances.
+- Added purchase return debit notes that reduce stock and supplier payables.
+- Added supplier directory, supplier ledger, and later supplier payment entries.
+- Later customer receipts reduce outstanding balances without changing the original sales total.
+- Purchase invoices and return notes have printable views; purchase and return history is retained.
+- Reports include net sales after returns and net purchases after purchase returns.
+- First-run owner/admin account setup and username/password login.
+- PBKDF2-SHA256 password hashing with random per-user salt and 210,000 iterations.
+- Strong password rule: 10+ characters, uppercase, lowercase, number and symbol.
+- Admin can create staff/manager accounts and enable/disable them.
+- Users can change their own password.
+- Role-based navigation for admin, manager and staff.
+- Date filters for bill history and customer ledger.
+- Today / this week / this month / all-time report presets and daily sales/payment breakdown.
+- Records the username that created a bill or payment.
+- Existing stock, customer, invoice, backup and cloud-sync setup retained.
+
+## Setup
+1. Extract ZIP and open index.html in a modern browser.
+2. First launch: create owner name, username and strong password. Do not lose it.
+3. Admin opens Staff & Security to create employee logins.
+4. Local logins are per browser/device. For remote access, deploy HTTPS hosting and configure Supabase using supabase_schema.sql.
+
+## Accounting behaviour
+- A sale is counted on the sales invoice date. Later customer receipts are posted only as payments and never add sales again.
+- A purchase is counted on the purchase invoice date. Later supplier payments only reduce supplier payable.
+- Returns are separate documents linked to their original invoice and update stock and account balances.
+
+## Important limitations
+- Local accounts do not sync between devices. Cloud sync currently syncs shop data under one Supabase account; it does not enforce per-employee server-side roles. Server-side auth/RLS and permissions must be implemented before public production use.
+- This is a development build, not certified accounting software. Test using sample records and keep daily backups.
+- WhatsApp requires user confirmation to send. Dynamic EasyPaisa merchant QR requires official merchant integration; no fake QR is generated.
+
+
+V4.3 UPDATE
+- Added a dedicated Purchase History tab, separate from Purchase Invoice.
+- Added date filters, supplier/invoice/reference search, purchase totals, paid and outstanding payable summary.
+- Purchase history entries can be opened and printed.
+
+V4.4 DEVELOPMENT INCREMENT (2026-12-20)
+- Added party-wise last sold rate hint on the sale screen, including last bill/date and current counter rate.
+- Pressing Enter in the sale or purchase item search adds the selected matching item.
+- Added manager/admin bill editing with stock reversal/reapplication and a bill edit audit history.
+- Editing is blocked for invoices with sales returns to prevent inconsistent stock and customer accounting.
+- Invoice print lines are sorted alphabetically; added business logo upload and A4 / 80mm / 58mm print width selection.
+- Added expense entries, monthly employee salary setup and manual salary payment posting as an expense.
+- Added a basic daily cash summary and estimated gross/net profit reporting. Legacy bills without stored cost-at-sale use current item cost as an estimate; verify before relying on profit reports.
+
+IMPORTANT DEVELOPMENT LIMITATIONS
+- This increment is not a complete accounting or commercial SaaS release. Cash summary is a simplified movement summary and does not yet include opening balances, bank reconciliation, all cash payment-method separation, expense editing/voids, or full double-entry accounting.
+- Monthly salary is configured per employee; payment is recorded when the owner chooses Record payment. Automatic monthly accrual/reminders are not implemented.
+- PDF attachment sending directly through WhatsApp is not implemented. Browser print can be used to save a PDF, then attach it in WhatsApp manually.
+- Rental billing, 6-month license trial, 3-device enforcement, owner master admin, tenant isolation and production-grade server-side authentication/RLS are not implemented in this local development increment. Do not distribute as a paid multi-shop service until these are built and security-tested.
+- Thermal printer layout widths are set in CSS; printer driver paper size, margins, cutter and Bluetooth/USB connectivity still need testing on the actual printer models.
+
+
+SHOPSAATHI v4.5 DEVELOPMENT BUILD — IMPLEMENTED IN THIS PACKAGE
+- Dashboard simplified to shop logo/name, current date, out-of-stock and low-stock lists. Sales, profit, balances and recent bills are not shown on the dashboard.
+- Customer payment receipts: unique receipt number, party, date, previous due, received amount, remaining due, method and recorded-by.
+- Supplier payment receipts: unique receipt number, supplier, date, previous payable, paid amount, remaining payable, method and recorded-by.
+- Customer and supplier ledgers include Print slip and WhatsApp actions for payment entries.
+- Payment receipt opens a printable browser receipt after recording. WhatsApp opens a pre-filled text receipt; attach a saved PDF manually if a PDF copy is required.
+- Billing item add now clears the search field, resets quantity and returns focus to search for faster repeated entry. Purchase item entry behaves the same.
+- Fixed invoice display so bill-specific due does not subtract every payment received from that customer.
+- Existing payment records are retained and receive stable receipt identifiers when loaded.
+
+NOT CLAIMED COMPLETE
+- Native signed Android APK and Windows installer are not generated by this browser/PWA source archive.
+- Production-grade cloud sync, multi-device conflict handling, subscription/licensing and enforced 3-device limits require backend work and security testing.
+- Treat this as a development build; test with sample data and maintain backups before live use.
+
+
+SHOPSAATHI v4.6 DEVELOPMENT UPDATE — INDEPENDENT SALES RETURN
+- Sales return no longer requires selecting an original sales invoice.
+- User selects a customer (or walk-in), selects stock items, enters return quantity and rate, and saves a standalone SR invoice.
+- Saving a return increases the selected products' stock and reduces the selected customer's outstanding balance through the existing customer-balance calculation.
+- Independent returns are clearly labelled in return history and on the printable credit note.
+- Earlier linked sales return records remain readable in history.
+- Service worker cache version bumped to v4.6.
+
+TEST BEFORE LIVE USE
+1. Back up existing shop data.
+2. Create a sample customer and product; note current stock and customer balance.
+3. Create an independent return; verify stock increases by the returned quantity and customer balance decreases by the credit amount.
+4. Open and print the SR invoice; check history and reports.
+5. Restore/retain the backup before using on live shop records.
+
+BUILD NOTE
+This is the updated PWA/web source archive. It is not a signed Android APK. An Android APK still needs an Android build environment and signing step.
